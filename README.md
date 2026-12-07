@@ -24,4 +24,5 @@ l'activer une fois dans Settings → Pages → Source : **GitHub Actions**.
 
 | Date | Fichier | Slides |
 |------|---------|--------|
-| 2026-12-07 | `index.html` (édition #1) | GitHub : `pull_request_target` bloqué, command palette GA, tokens expirants, panne du 2 déc. OSS : Linux 7.5 + QUIC, Kotlin 2.5, NVIDIA Kumo. Tech : audition Jensen Huang, NYT × Letterboxd, Nasdaq. |
+| 2026-12-07 (v2, condensé) | `index.html` | GitHub (3 brèves), Linux 7.5 QUIC, crypto/PQC (Anthropic+OpenAI, NSA, OpenSSH, Chrome), modèles ouverts (Qwen, DeepSeek, NixOS), sécurité (DoorDash, TeamViewer, Intel), big tech, memes. |
+| 2026-12-07 (v1, 12 slides) | `slides/2026-12-07-v1.html` | Première édition, remplacée par la version condensée. |
