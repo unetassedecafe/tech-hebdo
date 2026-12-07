@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Hebdo — Semaine du 30 nov au 7 déc 2026</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --purple: #bc8cff;
+    --orange: #f0883e;
+    --red: #f85149;
+    --yellow: #d29922;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6vh 8vw;
+    text-align: center;
+  }
+  .slide.active { display: flex; animation: fadein .35s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.15; margin-bottom: 1rem; }
+  h2 { font-size: clamp(1.6rem, 3.6vw, 2.8rem); margin-bottom: 1.2rem; }
+  p.lead { font-size: clamp(1rem, 1.8vw, 1.4rem); color: var(--muted); max-width: 60ch; line-height: 1.55; }
+  .kicker {
+    display: inline-block; font-size: clamp(.7rem, 1.1vw, .9rem); font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
+    border: 1px solid var(--border); border-radius: 999px; padding: .35em 1em; margin-bottom: 1.4rem;
+  }
+  .kicker.oss { color: var(--green); }
+  .kicker.tech { color: var(--purple); }
+  .kicker.meme { color: var(--orange); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.2rem 1.6rem; margin-top: .8rem; max-width: 70ch; width: 100%; text-align: left;
+    font-size: clamp(.85rem, 1.4vw, 1.1rem); line-height: 1.5;
+  }
+  .card ul { margin-left: 1.2em; }
+  .card li { margin: .35em 0; }
+  .card b { color: var(--accent); }
+  .tagline { margin-top: 1.2rem; font-size: clamp(.8rem, 1.2vw, 1rem); color: var(--muted); font-style: italic; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 1100px; width: 100%; margin-top: 1rem; text-align: left; }
+  .grid .card { margin-top: 0; }
+  .meme-box {
+    background: var(--panel); border: 2px dashed var(--orange); border-radius: 16px;
+    padding: 2rem 2.5rem; max-width: 46rem; margin-top: 1.5rem;
+  }
+  .meme-box .meme-top { font-size: clamp(1.1rem, 2.2vw, 1.8rem); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+  .meme-box .meme-bottom { font-size: clamp(1rem, 1.9vw, 1.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--orange); margin-top: .6rem; }
+  .meme-box .meme-src { margin-top: 1rem; font-size: .85rem; color: var(--muted); }
+  .ascii { font-family: "SF Mono", Menlo, Consolas, monospace; white-space: pre; font-size: clamp(.8rem, 1.6vw, 1.4rem); color: var(--green); line-height: 1.35; margin-top: 1.5rem; }
+  .footer {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .8rem 1.4rem; font-size: .8rem; color: var(--muted);
+    border-top: 1px solid var(--border); background: rgba(13,17,23,.9); z-index: 10;
+  }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); transition: width .3s ease; z-index: 20; }
+  .hint { position: fixed; top: 1rem; right: 1.4rem; font-size: .75rem; color: var(--muted); z-index: 10; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .hl-green { color: var(--green); font-weight: 600; }
+  .hl-red { color: var(--red); font-weight: 600; }
+  .hl-orange { color: var(--orange); font-weight: 600; }
+  .hl-purple { color: var(--purple); font-weight: 600; }
+  .sources { font-size: .75rem; color: var(--muted); margin-top: 1.2rem; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="hint">← → ou clic pour naviguer</div>
+
+<!-- SLIDE 1 : Titre -->
+<section class="slide active">
+  <span class="kicker">Édition #1 — Lundi 7 décembre 2026</span>
+  <h1>Tech Hebdo</h1>
+  <p class="lead">GitHub, open source et grandes news tech de la semaine.<br>Du 30 novembre au 7 décembre 2026.</p>
+  <div class="ascii">  ___________
+ &lt; hi, devs! &gt;
+  -----------
+         \   ^__^
+          \  (oo)\_______
+             (__)\       )\/\
+                 ||----w |
+                 ||     ||</div>
+  <p class="tagline">100 % news, 10 % memes (promis, c'est léger)</p>
+</section>
+
+<!-- SLIDE 2 : GitHub - pull_request_target -->
+<section class="slide">
+  <span class="kicker">GitHub</span>
+  <h2><code>pull_request_target</code> bloqué par défaut</h2>
+  <p class="lead">Depuis le 2 décembre, GitHub Actions bloque les workflows <code>pull_request_target</code> dans les repos publics concernés, sauf si une policy d'événement l'autorise explicitement.</p>
+  <div class="card">
+    <ul>
+      <li>Objectif : fermer une des failles classiques d'escroquerie de CI (le fameux « pwn request »).</li>
+      <li>Les repos concernés doivent déclarer une policy Actions explicite pour continuer à l'utiliser.</li>
+      <li>Si votre CI a soudain arrêté de tourner cette semaine : c'est probablement ça.</li>
+    </ul>
+  </div>
+  <p class="sources">Source : GitHub Changelog, 2 déc 2026</p>
+</section>
+
+<!-- SLIDE 3 : GitHub - UX -->
+<section class="slide">
+  <span class="kicker">GitHub</span>
+  <h2>Le retour des grandes évolutions UX</h2>
+  <div class="grid">
+    <div class="card">
+      <b>Command palette reconstruite</b> — GA depuis le 1er décembre. Navigation clavier revue, recherche plus rapide et plus prévisible.
+    </div>
+    <div class="card">
+      <b>Timeline d'issue « focused »</b> — en public preview depuis le 3 décembre : moins de bruit, les événements importants remontent.
+    </div>
+    <div class="card">
+      <b>Notifications migrées</b> — migration de la semaine du 1er décembre vers un nouveau système de notifications sur GitHub.com.
+    </div>
+    <div class="card">
+      <b>Platform limits</b> — GitHub annonce des limites de plateforme à venir « pour protéger l'expérience » (traduction : on va ratelimiter tout le monde).
+    </div>
+  </div>
+  <p class="sources">Sources : GitHub Changelog, 24 nov – 3 déc 2026</p>
+</section>
+
+<!-- SLIDE 4 : GitHub - sécurité & tokens -->
+<section class="slide">
+  <span class="kicker">GitHub</span>
+  <h2>Fini les tokens immortels</h2>
+  <p class="lead">Annoncé le 4 décembre : à partir du 5 janvier 2027, les nouvelles GitHub Apps et OAuth apps ne supporteront <b class="hl-orange">que des user access tokens expirants</b>.</p>
+  <div class="card">
+    <ul>
+      <li>Refresh tokens obligatoires — la doc « Refreshing user access tokens » est votre amie.</li>
+      <li>Dans la même veine : l'API de rapport d'usage/billing est limitée aux 24 derniers mois.</li>
+      <li>À mettre sur votre backlog de janvier, avant que votre integration ne casse tout seul.</li>
+    </ul>
+  </div>
+  <p class="sources">Sources : GitHub Changelog, AppDeveloper Magazine</p>
+</section>
+
+<!-- SLIDE 5 : GitHub - panne -->
+<section class="slide">
+  <span class="kicker">GitHub</span>
+  <h2>GitHub est tombé (encore)</h2>
+  <p class="lead">Le mercredi 2 décembre, GitHub Actions et les webhooks ont ralenti ou échoué — cause : problème de base de données et défaillance en cascade.</p>
+  <div class="card">
+    <ul>
+      <li>Notifications en retard pendant que la file se résorbait.</li>
+      <li>Pas encore de postmortem publié, ni de bilan sur les runs/webhooks perdus.</li>
+      <li>Contexte : le 25 novembre, 57 minutes de perturbation (Actions, Git, PR, webhooks) liées à une charge DB élevée.</li>
+    </ul>
+  </div>
+  <div class="meme-box">
+    <div class="meme-top">« This is fine. »</div>
+    <div class="meme-bottom">le doge, pendant la panne du 2 déc</div>
+    <div class="meme-src">Deux incidents DB en une semaine. Quelqu'un a pensé à ajouter un index ?</div>
+  </div>
+  <p class="sources">Source : CoinCentral</p>
+</section>
+
+<!-- SLIDE 6 : Meme interlude -->
+<section class="slide">
+  <span class="kicker meme">Interlude</span>
+  <h2>Le moment meme de la semaine</h2>
+  <div class="meme-box">
+    <div class="meme-top">One does not simply</div>
+    <div class="meme-bottom">migrer ses notifications GitHub sans rien casser</div>
+  </div>
+  <div class="meme-box">
+    <div class="meme-top">« It works on my machine »</div>
+    <div class="meme-bottom">— Linux 7.5, probablement, avec QUIC dans le kernel</div>
+  </div>
+</section>
+
+<!-- SLIDE 7 : OSS - Linux 7.5 -->
+<section class="slide">
+  <span class="kicker oss">Open Source</span>
+  <h2>Linux 7.5 : QUIC débarque dans le kernel</h2>
+  <p class="lead">La semaine a vu l'arrivée de QUIC dans le noyau Linux — le protocole HTTP/3 quitte enfin l'espace utilisateur.</p>
+  <div class="card">
+    <ul>
+      <li><b>QUIC in-kernel</b> : perspectives intéressantes pour proxies, CDN et serveurs haute perf.</li>
+      <li>Côté sécurité, la semaine a aussi livré son lot : faille critique du client TLS d'Erlang/OTP (CVE-2026-124286, impersonation de serveur en TLS 1.2) et RCE via messages PXE surdimensionnés.</li>
+      <li>NVIDIA, de son côté, tente de rendre les GPU kernels sûrs avec Rust et preuves formelles. Oui, NVIDIA. Oui, Rust. Oui, preuves formelles.</li>
+    </ul>
+  </div>
+  <p class="sources">Source : or1k.net digest, 30 nov – 2 déc 2026</p>
+</section>
+
+<!-- SLIDE 8 : OSS - écosystème -->
+<section class="slide">
+  <span class="kicker oss">Open Source</span>
+  <h2>En vrac dans l'écosystème</h2>
+  <div class="grid">
+    <div class="card">
+      <b>Kotlin 2.5</b> — nouvelle version majeure de l'année, au menu des weekly devs cette semaine.
+    </div>
+    <div class="card">
+      <b>NVIDIA open-source Kumo</b> — un moteur pour données relationnelles, open sourced le 3 décembre.
+    </div>
+    <div class="card">
+      <b>Laravel + Rust</b> — l'écosystème Laravel explore des composants écrits en Rust. La boucle est bouclée.
+    </div>
+    <div class="card">
+      <b>Post-quantum crypto</b> — la migration continue d'être LE sujet transversal de la saison.
+    </div>
+  </div>
+  <div class="meme-box">
+    <div class="meme-top">« Kubernetes, réimplémenté en Rust »</div>
+    <div class="meme-bottom">rusternetes &amp; sofka : le meme devient un repo</div>
+    <div class="meme-src">Il y a officiellement un runtime de containers en Rust (youki) ET un k8s en Rust. Il ne manque plus que le coffee maker en Rust.</div>
+  </div>
+  <p class="sources">Sources : Dev Weekly (singhajit.com), Wisevoter, GitHub</p>
+</section>
+
+<!-- SLIDE 9 : Tech - Nvidia -->
+<section class="slide">
+  <span class="kicker tech">Grande News Tech</span>
+  <h2>Jensen Huang au Congrès</h2>
+  <p class="lead">Premier interrogatoire public jeudi devant le Sénat pour le patron de NVIDIA, au cœur d'un scandale mêlant <b class="hl-red">passe d'armes diplomatiques et export de puces vers la Chine</b>.</p>
+  <div class="card">
+    <ul>
+      <li>Huang a reconnu que des processeurs sensibles <b class="hl-red">sont bien smugglés</b> hors des États-Unis : « the supply chain is very complicated ».</li>
+      <li>Scandale né d'une affaire d'espionnage présumé liée à Megaspeed, firme singapourienne désormais blacklistée.</li>
+      <li>Trump avait fait réintégrer Huang après sa démission — des républicains demandent maintenant une enquête au Congrès.</li>
+      <li>En parallèle : la Chine met en garde contre un « rideau de fer technologique » des export controls.</li>
+    </ul>
+  </div>
+  <p class="sources">Sources : AFP, AP — 30 nov au 4 déc 2026</p>
+</section>
+
+<!-- SLIDE 10 : Tech - marché & médias -->
+<section class="slide">
+  <span class="kicker tech">Grande News Tech</span>
+  <h2>NYT achète Letterboxd, le marché tousse</h2>
+  <div class="grid">
+    <div class="card">
+      <b class="hl-purple">NYT × Letterboxd</b> — The New York Times rachète le réseau social cinéma pour <b>330 M$</b> (annoncé ce lundi 7 déc). Le media qui a racheté Wordle continue de collectionner vos loisirs.
+    </div>
+    <div class="card">
+      <b class="hl-red">Marché nerveux</b> — lundi 7 déc : le Nasdaq cède 1,5 %, Tesla chute de 10 %. La tourmente continue sur la tech.
+    </div>
+    <div class="card">
+      <b class="hl-orange">IA &amp; armement</b> — selon le SIPRI, les entreprises d'IA américaines deviennent de premiers acteurs de l'armement, avec des ventes records.
+    </div>
+    <div class="card">
+      <b class="hl-green">IA et emploi</b> — le patron du cloud d'Amazon insiste : l'IA ne remplace pas (encore) les recrues entry-level.
+    </div>
+  </div>
+  <p class="sources">Sources : AP, AFP, SIPRI — semaine du 30 nov</p>
+</section>
+
+<!-- SLIDE 11 : Tech - rapide -->
+<section class="slide">
+  <span class="kicker tech">En bref</span>
+  <h2>Les news qui ont fait défiler votre feed</h2>
+  <div class="card">
+    <ul>
+      <li><b>Spotify Wrapped 2026</b> est arrivé — Bad Bunny devient l'artiste le plus streamé de l'histoire de Wrapped, 5e fois au sommet.</li>
+      <li><b>Xbox</b> étoffe son developer roadmap : outils de shaders Windows 11, devkits retail, et canaux de playtest privés jusqu'à 10 000 joueurs — un pas de plus vers le confort de Steam.</li>
+      <li><b>NVIDIA &amp; co</b> annoncent un build-out d'« AI factories » en Israël.</li>
+      <li><b>Chips &amp; data centers</b> : Singapour appelé à façonner le standard des « trusted AI data centers ».</li>
+      <li><b>Sécurité</b> : les attaques par IA auraient touché plus de 100 entreprises (The Hacker News).</li>
+    </ul>
+  </div>
+  <div class="meme-box">
+    <div class="meme-top">Moi, le 7 déc</div>
+    <div class="meme-bottom">regarder mon Spotify Wrapped pendant que le Nasdaq glisse</div>
+  </div>
+  <p class="sources">Sources : AP, AFP, The Hacker News, WindowsForum</p>
+</section>
+
+<!-- SLIDE 12 : Fin -->
+<section class="slide">
+  <span class="kicker">C'est tout pour cette semaine</span>
+  <h2>À lundi prochain, 19h</h2>
+  <p class="lead">Généré automatiquement chaque lundi à 19h — GitHub, open source, grandes news tech, et un ou deux memes qui vieillissent mal.</p>
+  <div class="ascii">   _____
+  |     |
+  | ( ) |    git commit -m "see you next monday"
+  |_____|
+   /___\</div>
+  <p class="tagline">Sources principales : GitHub Changelog, GitHub Blog, AFP, AP, The Hacker News, digests communautaires.</p>
+</section>
+
+<div class="footer">
+  <span>Tech Hebdo — semaine du 30 nov au 7 déc 2026</span>
+  <span id="counter">1 / 12</span>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function show(n) {
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') show(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(current - 1);
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    (e.clientX > window.innerWidth / 2) ? show(current + 1) : show(current - 1);
+  });
+
+  show(0);
+</script>
+</body>
+</html>
